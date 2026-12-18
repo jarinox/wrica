@@ -14,6 +14,9 @@ class Config:
     vvp_verbose: bool = False
 
     include_paths = [str(p) for p in Path(".").rglob("*.sv")]
+    include_paths += [str(p) for p in Path(".").rglob("*.svh")]
+    include_paths += [str(p) for p in Path(".").rglob("*.v")]
+    include_paths += [str(p) for p in Path(".").rglob("*.vh")]
 
     top_module: str|None = None
 
@@ -40,13 +43,13 @@ class Config:
                     print("The include property must be a list")
                     sys.exit(1)
 
-                if includePath.endswith((".sv", ".v")):
+                if includePath.endswith((".sv", ".v", ".svh", ".vh")):
                     if "**" in includePath:
                         c.include_paths += [str(p) for p in Path(".").rglob(includePath.replace("**", "*"))]
                     else:
                         c.include_paths += [str(p) for p in Path(".").glob(includePath)]
                 else:
-                    print("Only Verilog (.v) and SystemVerilog (.sv) files can be included")
+                    print("Only Verilog (.v, .vh) and SystemVerilog (.sv, .svh) files can be included")
                     sys.exit(1)
 
         if "top_module" in config:
